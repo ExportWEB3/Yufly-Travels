@@ -219,12 +219,6 @@ p {
 }
 
 /* Landing hero */
-.heroDiv .navDiv {
-    width: 100%;
-    max-width: 1320px;
-    margin: 0 auto;
-}
-
 .heroSection {
     flex: 1;
     display: flex;
