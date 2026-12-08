@@ -207,7 +207,244 @@ p {
 
 .heroDiv {
     width: 100%;
-    height: 900px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: #f6f1e7;
+    background-image:
+        radial-gradient(circle at 10% 6%, #fdfaf3 0%, rgba(253, 250, 243, 0) 48%),
+        radial-gradient(circle at 92% 88%, rgba(31, 59, 52, 0.08) 0%, rgba(31, 59, 52, 0) 42%),
+        linear-gradient(180deg, #fbf8f2 0%, #f6f1e7 100%);
+}
+
+/* Landing hero */
+.heroDiv .navDiv {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+.heroSection {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.heroInner {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding-top: 64px;
+    padding-bottom: 88px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: 72px;
+}
+
+.heroCopy {
+    max-width: 620px;
+    animation: heroRise 0.7s cubic-bezier(0.22, 0.8, 0.2, 1) both;
+}
+
+@keyframes heroRise {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.heroTitle {
+    margin: 0 0 24px;
+    color: #1a1a1a;
+    font-family: var(--fontSerif);
+    font-size: clamp(46px, 5.4vw, 80px);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+
+.heroTitle em {
+    color: #1f3b34;
+    font-style: italic;
+}
+
+.heroLead {
+    max-width: 480px;
+    margin: 0;
+    color: #5c6b63;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.heroActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 36px;
+}
+
+.heroCta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 30px;
+    border: 1px solid #1f3b34;
+    border-radius: 6px;
+    background-color: #1f3b34;
+    color: #f6f1e7;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-decoration: none;
+    box-shadow: 0 14px 30px rgba(31, 59, 52, 0.2);
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.heroCta:hover {
+    border-color: #16211d;
+    background-color: #16211d;
+    box-shadow: 0 18px 36px rgba(22, 33, 29, 0.26);
+    transform: translateY(-2px);
+}
+
+.heroCtaArrow {
+    transition: transform 0.3s ease;
+}
+
+.heroCta:hover .heroCtaArrow {
+    transform: translateX(4px);
+}
+
+.heroNote {
+    margin: 32px 0 0;
+    color: #84958b;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+.heroVisual {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    animation: heroRise 0.8s cubic-bezier(0.22, 0.8, 0.2, 1) 0.12s both;
+}
+
+.heroFrame {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 200px 200px 8px 8px;
+    background-color: #16211d;
+    box-shadow: 0 40px 80px -32px rgba(22, 33, 29, 0.45);
+    isolation: isolate;
+}
+
+.heroFrame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border: 1px solid rgba(246, 241, 231, 0.2);
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.heroFrame img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+
+.heroFrame:hover img {
+    transform: scale(1.03);
+}
+
+.heroTicket {
+    position: absolute;
+    left: 24px;
+    bottom: 24px;
+    z-index: 2;
+    min-width: 220px;
+    padding: 16px 20px;
+    border-radius: 6px;
+    background-color: rgba(246, 241, 231, 0.95);
+    box-shadow: 0 12px 32px rgba(22, 33, 29, 0.24);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.heroTicketKicker {
+    display: block;
+    margin-bottom: 4px;
+    color: #1f3b34;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.heroTicketCity {
+    display: block;
+    color: #1a1a1a;
+    font-family: var(--fontSerif);
+    font-size: 28px;
+    line-height: 1.1;
+    letter-spacing: -0.4px;
+}
+
+.heroTicketMeta {
+    display: block;
+    margin-top: 6px;
+    color: #5c6b63;
+    font-size: 12px;
+    letter-spacing: 0.3px;
+}
+
+.heroStamp {
+    position: absolute;
+    top: -26px;
+    right: -20px;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 88px;
+    height: 88px;
+    border: 1px solid rgba(246, 241, 231, 0.25);
+    border-radius: 50%;
+    background-color: #1f3b34;
+    color: #f6f1e7;
+    box-shadow: 0 18px 34px rgba(22, 33, 29, 0.28);
+    animation: heroFloat 6s ease-in-out infinite alternate;
+}
+
+.heroStamp svg {
+    width: 38px;
+    height: 38px;
+    fill: currentColor;
+    transform: rotate(45deg);
+}
+
+@keyframes heroFloat {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-10px);
+    }
 }
 .navDiv{
     width: 100%;
@@ -1579,7 +1816,58 @@ p {
 }
 
 /* Responsive */
+@media (max-width: 1100px) {
+    .heroInner {
+        gap: 48px;
+        padding-top: 48px;
+        padding-bottom: 72px;
+    }
+
+    .heroTitle {
+        font-size: clamp(44px, 5.8vw, 68px);
+    }
+
+    .heroFrame {
+        border-radius: 160px 160px 8px 8px;
+    }
+}
+
 @media (max-width: 900px) {
+    .heroSection {
+        align-items: flex-start;
+    }
+
+    .heroInner {
+        grid-template-columns: 1fr;
+        gap: 56px;
+        padding-top: 56px;
+        padding-bottom: 72px;
+    }
+
+    .heroCopy {
+        max-width: 640px;
+    }
+
+    .heroTitle {
+        font-size: clamp(42px, 8vw, 64px);
+    }
+
+    .heroVisual {
+        max-width: 640px;
+    }
+
+    .heroStamp {
+        top: -22px;
+        right: 12px;
+        width: 72px;
+        height: 72px;
+    }
+
+    .heroStamp svg {
+        width: 32px;
+        height: 32px;
+    }
+
     .navCheck {
         position: absolute;
         display: block;
@@ -1757,6 +2045,73 @@ p {
 }
 
 @media (max-width: 640px) {
+    .heroDiv {
+        min-height: 0;
+    }
+
+    .heroInner {
+        gap: 44px;
+        padding-top: 40px;
+        padding-bottom: 36px;
+    }
+
+    .heroTitle {
+        margin-bottom: 18px;
+        font-size: clamp(38px, 11vw, 48px);
+        letter-spacing: -0.03em;
+    }
+
+    .heroLead {
+        font-size: 16px;
+        line-height: 1.65;
+    }
+
+    .heroActions {
+        margin-top: 28px;
+    }
+
+    .heroCta {
+        width: 100%;
+        padding: 15px 24px;
+    }
+
+    .heroNote {
+        margin-top: 26px;
+        font-size: 10px;
+        letter-spacing: 1.3px;
+    }
+
+    .heroFrame {
+        border-radius: 120px 120px 8px 8px;
+    }
+
+    .heroTicket {
+        left: 14px;
+        bottom: 14px;
+        min-width: 0;
+        padding: 12px 16px;
+    }
+
+    .heroTicketCity {
+        font-size: 22px;
+    }
+
+    .heroTicketMeta {
+        font-size: 11px;
+    }
+
+    .heroStamp {
+        top: -18px;
+        right: 8px;
+        width: 60px;
+        height: 60px;
+    }
+
+    .heroStamp svg {
+        width: 26px;
+        height: 26px;
+    }
+
     .sectionTitle {
         font-size: 32px;
     }
@@ -1969,5 +2324,27 @@ p {
 
     .faqItem summary {
         font-size: 20px;
+    }
+}
+
+@media (max-width: 440px) {
+    .heroTicket {
+        display: none;
+    }
+
+    .heroStamp {
+        top: -16px;
+        right: 4px;
+        width: 54px;
+        height: 54px;
+    }
+
+    .heroStamp svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .heroFrame {
+        border-radius: 96px 96px 8px 8px;
     }
 }
