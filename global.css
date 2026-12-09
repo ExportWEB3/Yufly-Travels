@@ -468,8 +468,11 @@ p {
     display: flex;
     align-items: center;
     gap: 12px;
+    flex-shrink: 0;
     color: #1a1a1a;
+    line-height: 1;
     text-decoration: none;
+    white-space: nowrap;
 }
 
 .logoMark {
@@ -477,12 +480,23 @@ p {
     place-items: center;
     width: 40px;
     height: 40px;
+    flex: 0 0 40px;
+    overflow: hidden;
     border-radius: 50%;
     background-color: #1f3b34;
     color: #f6f1e7;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 1px;
+    line-height: 1;
+}
+
+.logoMarkImg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
 }
 
 .logoText {
@@ -2039,6 +2053,20 @@ p {
 }
 
 @media (max-width: 640px) {
+    .logo {
+        gap: 10px;
+    }
+
+    .logoMark {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+    }
+
+    .logoText {
+        font-size: 20px;
+    }
+
     .heroDiv {
         min-height: 0;
     }
@@ -2322,6 +2350,20 @@ p {
 }
 
 @media (max-width: 440px) {
+    .logo {
+        gap: 8px;
+    }
+
+    .logoMark {
+        width: 32px;
+        height: 32px;
+        flex-basis: 32px;
+    }
+
+    .logoText {
+        font-size: 18px;
+    }
+
     .heroTicket {
         display: none;
     }
